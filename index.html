@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: monospace;
+    }
+    pre {
+      padding: 20px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    button {
+      margin: 20px;
+      padding: 10px 20px;
+      font-family: monospace;
+      background: #111;
+      color: white;
+      border: 1px solid white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+
+<button id="startBtn">Start</button>
+<pre id="terminal"></pre>
+
+<audio id="typingSound" src="https://assets.mixkit.co/sfx/preview/mixkit-keyboard-typing-1386.mp3"></audio>
+
+<script>
+const text = `
+=====================
+Happy Birthday Nunnn
+=====================
+hay nunn, today is your birthday, right? Happy birthday! 🎂🎂🎉 Happy birthday, may your age now be better than before, may all your wishes this year come true, I will always pray for you here, you too, don't forget to take care of your health, because health is important for your body, don't get tired, oh yeah, don't forget to say thank you to yourself for surviving to this age, no matter what happens, always love yourself... you have done your best, be happy, stay enthusiastic, may as you get older, the age you have now will be better than before, and may all your prayers and hopes come true this year. 
+
+once again happy birthday beautiful woman 🎉🎉🎉🎉🤏🏻🤏🏻🤏🏻🥳🥳🥳
+
+-orang
+`;
+
+let i = 0;
+const speed = 55;
+const terminal = document.getElementById("terminal");
+const sound = document.getElementById("typingSound");
+const button = document.getElementById("startBtn");
+
+function typeText() {
+  if (i < text.length) {
+    terminal.textContent += text.charAt(i);
+
+    if (text.charAt(i) !== " ") {
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
+
+    i++;
+    setTimeout(typeText, speed);
+  }
+}
+
+button.addEventListener("click", () => {
+  button.style.display = "none";
+  terminal.textContent = "";
+  i = 0;
+  typeText(); // LANGSUNG JALAN
+});
+</script>
+
+</body>
+</html>
